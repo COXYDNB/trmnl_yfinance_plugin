@@ -1,0 +1,14 @@
+__pycache__
+*.py[cod]
+*$py.class
+.git
+.gitignore
+.venv
+venv
+env
+*.md
+!README.md
+.env
+.env.*
+*.log
+.DS_Store
