@@ -1,0 +1,166 @@
+<div style="
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 13px;
+  padding-bottom: 10px;
+  border-bottom: 4px groove rgba(51, 51, 51, 0.8); /* 50% opacity */
+  margin-top: 5px;
+">
+  <div style="display: flex; width: 100%; align-items: flex-end;">
+    <!-- Spacer for row indicator -->
+    <div style="width: 16px;"></div>
+    
+    <!-- Sector / Symbol header -->
+    <div style="
+      width: 32%;
+      font-size: 18px;
+      font-weight: 700;
+      opacity: 1.0;
+    ">
+      Sector / Symbol
+    </div>
+    
+    <!-- Sparkline header -->
+    <div style="
+      width: 35%;
+      padding-left: 17px;
+      font-size: 18px;
+      font-weight: 700;
+      opacity: 1.0;
+    ">
+      This Week
+      <span style="opacity: 0.8; font-weight: 400; font-size: 14px;">
+        (Daily Price Change)
+      </span>
+    </div>
+    
+    <!-- Price header -->
+    <div style="
+      width: 10%;
+      text-align: right;
+      font-size: 18px;
+      font-weight: 700;
+      opacity: 1.0;
+      margin-right: 10px;
+    ">
+      Price
+    </div>
+    
+    <!-- Daily header -->
+    <div style="
+      width: 15%;
+      text-align: right;
+      font-size: 16px;
+      font-weight: 700;
+      opacity: 0.8;
+      margin-right: 10px;
+    ">
+      Daily Δ
+    </div>
+    
+    <!-- Monthly header -->
+    <div style="
+      width: 15%;
+      text-align: right;
+      font-size: 16px;
+      font-weight: 700;
+      opacity: 0.8;
+      margin-right: 0px;
+    ">
+      Monthly Δ
+    </div>
+  </div>
+</div>
+
+{% assign sorted_sectors = sectors | sort: "daily_change" | reverse %}
+{% for s in sorted_sectors limit:10 %}
+  <div style="
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px; 
+  ">
+    <!-- Row indicator bar using title_bar styling -->
+    <div class="title_bar" style="
+      width: 5px;
+      height: 25px;
+      margin-right: 10px;
+      padding: 0;
+    "></div>
+    
+    <!-- Name -->
+    <div style="
+      width: 32%;
+      font-size: 18px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+    ">
+      {{ s.name }}
+      <span style="opacity: 0.8; font-weight: 400; font-size: 12px;">
+        ({{ s.symbol }})
+      </span>
+    </div>
+    
+    <!-- Bar chart column -->
+    <div style="
+      width: 35%;
+      height: 25px;
+      padding-left: 20px;
+      padding-right: 20px;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+    ">
+      {% for v in s.recent_values_normalized %}
+        {% assign bar_height = v | times: 100 %}
+        <div style="
+          flex: 1;
+          height: {{ bar_height }}%;
+          min-height: 2px;
+          background-color: #333;
+        "></div>
+      {% endfor %}
+    </div>
+    <!-- Close Price -->
+    <div style="
+      width: 10%;
+      text-align: right;
+      font-size: 18px;
+      font-weight: 600;
+      margin-right: 10px;
+      color: #333;
+    ">
+      ${{s.price}}
+    </div>
+    
+    <!-- Daily change -->
+    <div style="
+      width: 15%;
+      text-align: right;
+      font-size: 16px;
+      font-weight: 600;
+      margin-right: 10px;
+      color: #333;
+    ">
+      {% if s.daily_change >= 0 %}▲{% else %}▼{% endif %}{{ s.daily_change | round: 2 }}%
+    </div>
+    
+    <!-- Monthly change -->
+    <div style="
+      width: 15%;
+      text-align: right;
+      font-size: 16px;
+      font-weight: 600;
+      margin-right: 0px;
+      color: #333;
+    ">
+      {% if s.monthly_change >= 0 %}▲{% else %}▼{% endif %} {{ s.monthly_change | round: 2 }}%
+    </div>
+  </div>
+{% endfor %}
+<div class="title_bar">
+  <img class="image" src="https://usetrmnl.com/images/plugins/trmnl--render.svg">
+  <span class="title">yFinance - Leading Sector ETFs</span>
+  <span class="instance">{{ updated }}</span>
+</div>
