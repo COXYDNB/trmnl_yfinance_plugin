@@ -1,5 +1,7 @@
 # TRMNL Market Sector Plugin (yfinance + Webhook)
 
+![TRMNL Market Sector Plugin](preview.PNG)
+
 A small HTTP service that serves **global** sector performance data from yfinance and pushes it to TRMNL via **Webhook** every 10 minutes. It uses iShares Global sector ETFs (and REET for Real Estate), with MSCI World (URTH) as the benchmark. You can run it on your LAN—TRMNL never needs to reach your server; your app pushes data out to TRMNL.
 
 ## Install
